@@ -27,7 +27,13 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* 禁止 Android WebView/浏览器对无桌面视口页面做字体自动放大（font boosting）：
+     放大会把文字吹出容器，配合 overflow-x:hidden 表现为「右侧显示不全」 */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
   font-family: "MiSans VF", "MiSans", "Inter", -apple-system, BlinkMacSystemFont,
@@ -170,6 +176,11 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- 区块节奏（一屏一主题 · 超大间距） ---------- */
 .section { padding: 110px 0 40px; }
+/* .section 与 .container 叠在同元素时，后声明的 .section 简写会把
+   .container 的水平 padding 归零（同特异性后者胜）——桌面靠 max-width
+   居中掩盖，手机上容器铺满屏宽即内容贴边。组合选择器特异性更高，
+   夺回左右边距；垂直节奏仍由 .section/.cta 提供 */
+.section.container { padding-left: 32px; padding-right: 32px; }
 
 .section-head {
   max-width: 640px; margin-bottom: 64px;
@@ -324,8 +335,29 @@ a { color: inherit; text-decoration: none; }
     border-bottom: 1px solid var(--divider);
   }
   .section { padding: 80px 0 24px; }
+  .section.container { padding-left: 22px; padding-right: 22px; }
   .feature-grid { grid-template-columns: 1fr; }
   .shot-item { flex-basis: 200px; }
   .hero-stats { gap: 36px; }
   .cta { padding: 96px 0 48px; }
+}
+/* 小屏显式定字号：不再依赖 vw/clamp 下限，即使浏览器字体缩放/放大机制介入，
+   长行（「为 Android 而生」等）也不会横向溢出被裁切 */
+@media (max-width: 480px) {
+  .hero { padding-bottom: 64px; }
+  .hero-badge { font-size: 12px; margin-bottom: 22px; }
+  .hero-title { font-size: 33px; line-height: 1.25; letter-spacing: -0.5px; }
+  .hero-desc { font-size: 15.5px; margin-bottom: 26px; }
+  .hero-actions { margin-bottom: 40px; }
+  .btn-lg { min-height: 50px; padding: 12px 20px; font-size: 15px; }
+  .stat-num { font-size: 36px; }
+  .stat span { font-size: 13px; }
+  .hero-stats { gap: 30px; }
+  .section-title { font-size: 29px; }
+  .section-desc, .cta-desc { font-size: 15.5px; }
+  .section-head { margin-bottom: 44px; }
+  .hl-title { font-size: 26px; }
+  .hl-desc { font-size: 15px; }
+  .cta-title { font-size: 29px; }
+  .cta { padding: 80px 0 40px; }
 }
